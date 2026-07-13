@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 5: API Integration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Task 5: RESTful API Integration</h2>
+            <p>Interacting with our own Express API endpoints (CRUD)</p>
+        </header>
+
+        <section class="add-section card">
+            <h3>Add New Task</h3>
+            <form id="add-form">
+                <input type="text" id="taskName" placeholder="Task description..." required>
+                <select id="taskStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <button type="submit">Add Task (POST)</button>
+            </form>
+        </section>
+
+        <section class="list-section card">
+            <div class="list-header">
+                <h3>Task List</h3>
+                <button id="refresh-btn" class="btn-secondary">Refresh List (GET)</button>
+            </div>
+            
+            <div id="loading" class="hidden">Fetching data from API...</div>
+            <ul id="task-list">
+                <!-- Data fetched from API will be rendered here -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="api.js"></script>
+</body>
+</html>
