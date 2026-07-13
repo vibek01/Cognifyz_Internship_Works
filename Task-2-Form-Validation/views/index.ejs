@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2: Form Validation</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e2e8f0; margin: 0; padding: 40px; display: flex; justify-content: center;">
+
+    <div style="background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px;">
+        <h2 style="color: #1e293b; margin-top: 0;">Registration Form</h2>
+        <p style="color: #64748b; font-size: 14px;">Inline styles, JS client validation, and Server validation.</p>
+
+        <% if (errors && errors.length > 0) { %>
+            <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 10px; margin-bottom: 20px;">
+                <p style="color: #b91c1c; margin: 0; font-weight: bold;">Server Errors:</p>
+                <ul style="color: #b91c1c; margin: 5px 0 0 0; padding-left: 20px; font-size: 14px;">
+                    <% errors.forEach(function(error) { %>
+                        <li><%= error %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        <% } %>
+
+        <% if (success) { %>
+            <div style="background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 10px; margin-bottom: 20px; color: #047857;">
+                Registration successful! Data saved to server memory.
+            </div>
+        <% } %>
+
+        <!-- Error display for Client Side Validation -->
+        <div id="clientError" style="display: none; background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px; margin-bottom: 20px; color: #b45309; font-size: 14px;"></div>
+
+        <form id="regForm" action="/register" method="POST" onsubmit="return validateForm()" style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <label style="display: block; font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 5px;">Full Name</label>
+                <input type="text" id="fullname" name="fullname" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+            </div>
+            
+            <div>
+                <label style="display: block; font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 5px;">Email Address</label>
+                <input type="email" id="email" name="email" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <div>
+                <label style="display: block; font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 5px;">Password</label>
+                <input type="password" id="password" name="password" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+            </div>
+
+            <button type="submit" style="background-color: #4f46e5; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px;">Register Account</button>
+        </form>
+
+        <div style="margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+            <h3 style="font-size: 16px; color: #1e293b; margin-top: 0;">Server Temporary Storage:</h3>
+            <pre style="background: #f1f5f9; padding: 10px; border-radius: 6px; font-size: 12px; overflow-x: auto; color: #334155;"><%= JSON.stringify(data, null, 2) %></pre>
+        </div>
+    </div>
+
+    <!-- Inline JavaScript for Client-Side Validation -->
+    <script>
+        function validateForm() {
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('clientError');
+            
+            let errors = [];
+
+            if (fullname.length < 3) {
+                errors.push("JS Validation: Name must be at least 3 characters.");
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                errors.push("JS Validation: Invalid email address.");
+            }
+            if (password.length < 6) {
+                errors.push("JS Validation: Password must be at least 6 characters.");
+            }
+
+            if (errors.length > 0) {
+                errorDiv.innerHTML = errors.join('<br>');
+                errorDiv.style.display = 'block';
+                return false; // Prevent form submission
+            }
+
+            errorDiv.style.display = 'none';
+            return true; // Allow submission to server
+        }
+    </script>
+</body>
+</html>
