@@ -1,0 +1,25 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { margin: 0; background: #f8fafc; color: #334155; }
+.top-nav { background: #1e293b; color: white; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; height: 60px; }
+.top-nav h2 { margin: 0; }
+.top-nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+.top-nav a { color: #cbd5e1; text-decoration: none; font-weight: bold; }
+.top-nav a:hover { color: white; }
+
+#app-content { padding: 2rem; max-width: 600px; margin: 0 auto; }
+
+.card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.form-group { margin-bottom: 1rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+input { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+button { background: #3b82f6; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
+button:hover { background: #2563eb; }
+
+/* Password Strength Meter */
+.strength-meter-container { height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.strength-meter { height: 100%; width: 0%; transition: all 0.3s ease; }
+.strength-text { font-size: 0.85rem; margin-top: 4px; font-weight: bold; }
+
+.weak { width: 33%; background: #ef4444; }
+.medium { width: 66%; background: #eab308; }
+.strong { width: 100%; background: #22c55e; }
